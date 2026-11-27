@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "mode": "integrate",
+  "preset": "comprehensive",
+  "output_formats": ["css-theme"],
+  "component_guidelines": "all",
+  "source_of_truth": ["src/app/globals.css", "src/themes/index.ts", "src/stores/rice-store.ts"],
+  "completed_at": "2026-11-26T08:27:56Z"
+}
