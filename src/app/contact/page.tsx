@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Desktop } from "@/os/desktop/Desktop";
+import { Shell } from "@/os/Shell";
 
 export const metadata: Metadata = {
   title: "Contact | TobaOS",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Desktop initial="kmail" />;
+  return <Shell initial="kmail" />;
 }

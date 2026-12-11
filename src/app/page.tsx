@@ -1,5 +1,5 @@
-import { Desktop } from "@/os/desktop/Desktop";
+import { Shell } from "@/os/Shell";
 
 export default function Home() {
-  return <Desktop />;
+  return <Shell />;
 }

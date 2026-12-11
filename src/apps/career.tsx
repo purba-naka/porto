@@ -15,12 +15,14 @@ function ChapterSection({
   index,
   scrollRef,
   active,
+  lite,
   onZoom,
 }: {
   chapter: Chapter;
   index: number;
   scrollRef: React.RefObject<HTMLDivElement | null>;
   active: boolean;
+  lite?: boolean;
   onZoom: (z: Zoom) => void;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -33,7 +35,7 @@ function ChapterSection({
       aria-labelledby={`ch-${chapter.id}`}
       className="relative mb-10 flex flex-col gap-4 border-b border-border pb-6 last:mb-0 last:border-0 md:flex-row md:gap-6"
     >
-      <div className="sticky top-0 z-10 h-[calc(var(--vh)*0.42)] md:h-[calc(var(--vh)-8px)] md:w-1/2 md:self-start">
+      {!lite && <div className="sticky top-0 z-10 h-[calc(var(--vh)*0.42)] md:h-[calc(var(--vh)-8px)] md:w-1/2 md:self-start">
         <div className="relative h-full overflow-hidden rounded-win border border-border bg-background">
           {active && inView ? (
             <Scene kind={chapter.kind} progress={scrollYProgress} />
@@ -44,8 +46,8 @@ function ChapterSection({
             Stylized model. Scroll to rotate.
           </p>
         </div>
-      </div>
-      <div className="min-h-[calc(var(--vh)*1.8)] space-y-6 py-2 md:w-1/2">
+      </div>}
+      <div className={lite ? "space-y-6 py-2" : "min-h-[calc(var(--vh)*1.8)] space-y-6 py-2 md:w-1/2"}>
         <header>
           <p className="text-xs uppercase tracking-widest text-muted-foreground">Chapter {index + 1}</p>
           <h2 id={`ch-${chapter.id}`} className="text-xl font-semibold text-primary">{chapter.org}</h2>
@@ -83,7 +85,7 @@ function ChapterSection({
   );
 }
 
-export function Career({ active = true }: { active?: boolean }) {
+export function Career({ active = true, lite = false }: { active?: boolean; lite?: boolean }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [vh, setVh] = useState(360);
   const [zoom, setZoom] = useState<Zoom>(null);
@@ -99,9 +101,9 @@ export function Career({ active = true }: { active?: boolean }) {
   return (
     <div className="relative h-full" style={{ ["--vh" as string]: `${vh}px` }}>
       <div ref={scrollRef} className="h-full overflow-auto">
-        <p className="pb-3 text-sm text-muted-foreground">Scroll down to walk through my education and work. The buildings rotate as you go.</p>
+        <p className="pb-3 text-sm text-muted-foreground">{lite ? "My education and work, in order." : "Scroll down to walk through my education and work. The buildings rotate as you go."}</p>
         {chapters.map((c, i) => (
-          <ChapterSection key={c.id} chapter={c} index={i} scrollRef={scrollRef} active={active} onZoom={setZoom} />
+          <ChapterSection key={c.id} chapter={c} index={i} scrollRef={scrollRef} active={active} lite={lite} onZoom={setZoom} />
         ))}
       </div>
       {zoom && (

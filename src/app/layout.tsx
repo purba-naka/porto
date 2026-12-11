@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Noto_Sans } from "next/font/google";
 import { RiceApplier } from "@/os/RiceApplier";
 import { profile } from "@/content/profile";
@@ -27,6 +27,12 @@ export const metadata: Metadata = {
   title: "TobaOS | Gilbert Gada Nathanael Purba",
   description:
     "Portfolio of Gilbert Gada Nathanael Purba, AI Engineer, as a Gruvbox-themed KDE Plasma desktop.",
+  appleWebApp: { capable: true, title: "TobaOS", statusBarStyle: "black-translucent" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#1d2021",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

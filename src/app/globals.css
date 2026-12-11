@@ -108,3 +108,11 @@ html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="
 @keyframes night-shoot { 0% { transform: translate3d(0,0,0) rotate(-25deg); opacity: 0; } 4% { opacity: 1; } 18% { transform: translate3d(-340px,150px,0) rotate(-25deg); opacity: 0; } 100% { transform: translate3d(-340px,150px,0) rotate(-25deg); opacity: 0; } }
 @keyframes night-firefly { 0%,100% { transform: translate3d(0,0,0); opacity: 0; } 20%,80% { opacity: 0.9; } 50% { transform: translate3d(var(--fx),var(--fy),0); } }
 @keyframes night-moon { 0%,100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes sheet-down { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes app-in { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-up { animation: sheet-up 220ms ease-out; }
+.sheet-down { animation: sheet-down 220ms ease-out; }
+.app-in { animation: app-in 200ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .sheet-up, .sheet-down, .app-in { animation: none; } }

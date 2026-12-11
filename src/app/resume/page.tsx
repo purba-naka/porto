@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Desktop } from "@/os/desktop/Desktop";
+import { Shell } from "@/os/Shell";
 
 export const metadata: Metadata = {
   title: "Resume | TobaOS",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Desktop initial="okular" />;
+  return <Shell initial="okular" />;
 }

@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   devIndicators: false,
+  allowedDevOrigins: ["192.168.0.102"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
