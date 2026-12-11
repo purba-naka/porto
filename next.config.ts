@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   output: "standalone",
   devIndicators: false,
-  allowedDevOrigins: ["192.168.0.102"],
+  allowedDevOrigins: process.env.DEV_ORIGINS?.split(",").map((s) => s.trim()).filter(Boolean),
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
