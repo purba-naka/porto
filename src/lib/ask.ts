@@ -62,7 +62,12 @@ function projectList() {
 
 function career() {
   return chapters
-    .map((c) => [`${c.org}`, `${c.role}${c.period ? `, ${c.period}` : ""}`, c.summary ?? ""].filter(Boolean).join("\n"))
+    .map((c) => [
+      `${c.org}`,
+      `${c.role}${c.period ? `, ${c.period}` : ""}`,
+      [c.gpa ? `GPA ${c.gpa.toFixed(2)}` : "", c.graduation ? `graduating ${c.graduation}` : ""].filter(Boolean).join(", "),
+      c.summary ?? "",
+    ].filter(Boolean).join("\n"))
     .join("\n\n");
 }
 

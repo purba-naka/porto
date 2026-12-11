@@ -23,6 +23,11 @@ export default function Classic() {
               <li key={ch.id}>
                 <p className="font-medium">{ch.org}</p>
                 <p className="text-sm text-muted-foreground">{ch.role}{ch.period ? ` (${ch.period})` : ""}</p>
+                {(ch.gpa || ch.graduation) && (
+                  <p className="text-sm text-muted-foreground">
+                    {[ch.gpa ? `GPA ${ch.gpa.toFixed(2)}` : "", ch.graduation ? `Graduating ${ch.graduation}` : ""].filter(Boolean).join(", ")}
+                  </p>
+                )}
                 {ch.summary && <p className="mt-1 text-sm">{ch.summary}</p>}
                 {ch.activities.length > 0 && (
                   <ul className="mt-2 list-disc pl-5 text-sm">
