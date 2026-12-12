@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { playSound } from "@/lib/sound";
 
-export type AppId = "dolphin" | "info" | "okular" | "kmail" | "settings" | "konsole" | "monitor" | "kblocks" | "kapman" | "career";
+export type AppId = "dolphin" | "info" | "okular" | "kmail" | "settings" | "konsole" | "monitor" | "kblocks" | "kapman" | "career" | "welcome";
 export type WinStatus = "normal" | "minimized" | "maximized";
 export type Mode = "floating" | "tiling";
 
@@ -31,6 +31,7 @@ export const APP_META: Record<AppId, { title: string; w: number; h: number; ws: 
   monitor: { title: "System Monitor", w: 520, h: 420, ws: 3 },
   kblocks: { title: "KBlocks", w: 400, h: 650, ws: 3 },
   kapman: { title: "Kapman", w: 480, h: 500, ws: 3 },
+  welcome: { title: "Welcome", w: 640, h: 460, ws: null },
 };
 
 export const ROUTE_FOR: Partial<Record<AppId, string>> = {

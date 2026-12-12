@@ -1,6 +1,6 @@
 "use client";
 
-import { FolderOpen, User, Briefcase, FileText, Mail, Terminal, Settings, Gamepad2, Ghost, Activity } from "lucide-react";
+import { FolderOpen, User, Briefcase, FileText, Mail, Terminal, Settings, Gamepad2, Ghost, Activity, Sparkles, BookOpen } from "lucide-react";
 import { useWindowStore, APP_META, type AppId } from "@/stores/window-store";
 import { useRiceStore } from "@/stores/rice-store";
 
@@ -20,7 +20,8 @@ const ITEMS: { appId: AppId; Icon: typeof User }[] = [
 export const DOCK_WIDTH = 72;
 
 export function Dock() {
-  const { windows, open, focusedId } = useWindowStore();
+  const { windows, open, close, focusedId } = useWindowStore();
+  const welcome = windows.find((w) => w.appId === "welcome");
   const pos = useRiceStore((s) => s.panel);
   return (
     <div
@@ -31,6 +32,24 @@ export function Dock() {
         aria-label="Dock"
         className="glass-lite pointer-events-auto flex max-h-full w-14 flex-col items-center gap-1 overflow-y-auto rounded-win border border-border py-2 shadow-dock"
       >
+      <button
+        aria-label="About me"
+        aria-pressed={!!welcome}
+        title="About me"
+        onClick={() => (welcome ? close(welcome.id) : open("welcome"))}
+        className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring ${welcome ? "bg-accent" : ""}`}
+      >
+        <Sparkles size={22} />
+      </button>
+      <button
+        aria-label="Play my story"
+        title="Play my story"
+        onClick={() => window.dispatchEvent(new Event("toba:story"))}
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-primary hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <BookOpen size={22} />
+      </button>
+      <div aria-hidden className="my-1 h-px w-8 shrink-0 bg-border" />
       {ITEMS.map(({ appId, Icon }) => {
         const win = windows.find((w) => w.appId === appId);
         const focused = win && win.id === focusedId;

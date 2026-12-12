@@ -26,6 +26,7 @@ import { Career } from "@/apps/career";
 import { Mascot } from "@/os/panel/Mascot";
 import { Dock, DOCK_WIDTH } from "@/os/panel/Dock";
 import { IntroCard } from "@/os/desktop/IntroCard";
+import { Welcome, WELCOME_KEY } from "@/apps/welcome";
 
 const ICONS: { appId: AppId; label: string; Icon: typeof User }[] = [
   { appId: "dolphin", label: "Projects", Icon: FolderOpen },
@@ -47,6 +48,7 @@ function AppBody({ appId, slug, active }: { appId: AppId; slug?: string; active:
     case "kblocks": return <KBlocks active={active} />;
     case "kapman": return <Kapman active={active} />;
     case "career": return <Career active={active} />;
+    case "welcome": return <Welcome active={active} />;
   }
 }
 
@@ -76,6 +78,17 @@ export function Desktop({ initial, slug }: { initial?: AppId; slug?: string }) {
   useEffect(() => {
     if (initial) open(initial);
   }, [initial, open]);
+
+  useEffect(() => {
+    if (bootPhase !== "done" || initial || localStorage.getItem(WELCOME_KEY) === "1") return;
+    const reduce = motion !== "full" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = setTimeout(() => {
+      if (reduce) open("welcome");
+      else window.dispatchEvent(new CustomEvent("toba:autotype", { detail: { text: "about toba", appId: "welcome" } }));
+    }, 800);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bootPhase, initial, open]);
 
   useEffect(() => {
     const onPopState = () => {

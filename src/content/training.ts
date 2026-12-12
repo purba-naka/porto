@@ -1,0 +1,36 @@
+export type SlotIcon = "sword" | "book" | "gem" | "shirt" | "shield" | "boots";
+
+export const training = {
+  intro: "Every quest dropped new gear. Here is the build I bring to a new team.",
+  build: "Current build: Agent Engineer",
+  loadout: [
+    { slot: "Main weapon", icon: "sword", skill: "Python", note: "Agents, pipelines, and models all start here." },
+    { slot: "Spellbook", icon: "book", skill: "Google ADK", note: "Single agents and multi-agent flows." },
+    { slot: "Amulet", icon: "gem", skill: "MCP", note: "Gives agents real tools, with strict guards." },
+    { slot: "Armor", icon: "shirt", skill: "Databricks", note: "Where production models live and run." },
+    { slot: "Shield", icon: "shield", skill: "MLflow", note: "Every run and model version, tracked." },
+    { slot: "Boots", icon: "boots", skill: "FastAPI", note: "Ships agents as APIs other systems call." },
+  ] as { slot: string; icon: SlotIcon; skill: string; note: string }[],
+  root: "Python",
+  moves: {
+    Python: "My main language for agents, data pipelines, and ML.",
+    "Google ADK": "My main framework for building agents and multi-agent flows.",
+    MCP: "Connects agents to real tools through read-only, audited servers.",
+    LiteLLM: "Swaps LLM providers without rewriting the agent.",
+    Databricks: "Home for production ML: Unity Catalog, Jobs, and SQL warehouses.",
+    MLflow: "Tracks runs, metrics, and which model version is the champion.",
+    DuckDB: "Fast local SQL straight over messy files.",
+    Polars: "Dataframes that stay fast on big CSV and Excel files.",
+    Parquet: "Column storage for clean, re-runnable datasets.",
+    "scikit-learn": "Classic models and honest baselines.",
+    TensorFlow: "Deep learning, including the deepfake face classifier.",
+    Keras: "Quick deep learning prototypes on top of TensorFlow.",
+    XGBoost: "Gradient boosting for tabular data.",
+    "Random Forest": "The model behind my DDoS detection thesis.",
+    TypeScript: "Front ends and tooling, including this site.",
+    Rust: "Systems programming when speed and safety matter.",
+    C: "Low-level foundations from Computer Science courses.",
+    Java: "Object-oriented foundations from Computer Science courses.",
+    FastAPI: "Async APIs that put agents behind a clean endpoint.",
+  } as Record<string, string>,
+};

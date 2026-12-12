@@ -10,12 +10,13 @@ import { Okular } from "@/apps/okular";
 import { KMail } from "@/apps/kmail";
 import { Settings } from "@/apps/settings";
 import { Career } from "@/apps/career";
+import { Welcome, WELCOME_KEY } from "@/apps/welcome";
 import { MobileIdCard } from "@/os/mobile/MobileIdCard";
 import { LockScreen } from "@/os/mobile/LockScreen";
 import { useSwipe } from "@/os/mobile/use-swipe";
 import { haptic } from "@/lib/haptic";
 
-type MobileApp = "dolphin" | "info" | "career" | "okular" | "kmail" | "settings";
+type MobileApp = "dolphin" | "info" | "career" | "okular" | "kmail" | "settings" | "welcome";
 
 const APPS: { appId: MobileApp; label: string; Icon: typeof User }[] = [
   { appId: "info", label: "About Me", Icon: User },
@@ -24,6 +25,7 @@ const APPS: { appId: MobileApp; label: string; Icon: typeof User }[] = [
   { appId: "kmail", label: "Contact", Icon: Mail },
   { appId: "okular", label: "Resume", Icon: FileText },
   { appId: "settings", label: "Settings", Icon: Cog },
+  { appId: "welcome", label: "Intro", Icon: Sparkles },
 ];
 const DOCK: MobileApp[] = ["info", "dolphin", "career", "kmail"];
 const MOBILE_IDS = new Set<AppId>(APPS.map((a) => a.appId));
@@ -37,6 +39,7 @@ function AppBody({ appId, slug }: { appId: AppId; slug?: string }) {
     case "kmail": return <KMail />;
     case "settings": return <Settings />;
     case "career": return <Career lite />;
+    case "welcome": return <Welcome />;
     default: return null;
   }
 }
@@ -78,6 +81,10 @@ export function MobileShell({ initial, slug }: { initial?: AppId; slug?: string 
   useEffect(() => {
     if (initial && MOBILE_IDS.has(initial)) open(initial);
   }, [initial, open]);
+
+  useEffect(() => {
+    if (!locked && !initial && sessionStorage.getItem(UNLOCK_KEY) === "1" && localStorage.getItem(WELCOME_KEY) !== "1") open("welcome");
+  }, [locked, initial, open]);
 
   useEffect(() => {
     const onPop = () => {

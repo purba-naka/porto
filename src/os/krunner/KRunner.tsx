@@ -25,6 +25,25 @@ export function KRunner() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const onAuto = (e: Event) => {
+      const { text, appId } = (e as CustomEvent<{ text: string; appId: AppId }>).detail;
+      setShow(true);
+      setQ("");
+      [...text].forEach((_, n) => timers.push(setTimeout(() => setQ(text.slice(0, n + 1)), 400 + n * 80)));
+      timers.push(setTimeout(() => {
+        setShow(false);
+        open(appId);
+      }, 400 + text.length * 80 + 600));
+    };
+    window.addEventListener("toba:autotype", onAuto);
+    return () => {
+      window.removeEventListener("toba:autotype", onAuto);
+      timers.forEach(clearTimeout);
+    };
+  }, [open]);
+
   const items = useMemo<Item[]>(() => {
     const apps = (Object.keys(APP_META) as AppId[]).map((id) => ({
       label: `Open ${APP_META[id].title}`,
@@ -34,8 +53,9 @@ export function KRunner() {
       label: `Project: ${p.title}`,
       run: () => open("dolphin"),
     }));
+    const about = { label: "About Toba", run: () => open("welcome") };
     const ask = { label: "Ask Gilbert", run: () => useAskStore.getState().setOpen(true) };
-    return [ask, ...apps, ...projs];
+    return [about, ask, ...apps, ...projs];
   }, [open]);
 
   const results = items.filter((i) => i.label.toLowerCase().includes(q.toLowerCase())).slice(0, 8);

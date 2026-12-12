@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Noto_Sans } from "next/font/google";
+import { Bangers, Inter, JetBrains_Mono, Noto_Sans } from "next/font/google";
 import { RiceApplier } from "@/os/RiceApplier";
 import { profile } from "@/content/profile";
 import "./globals.css";
@@ -17,6 +17,7 @@ const personJsonLd = {
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const noto = Noto_Sans({ variable: "--font-noto", subsets: ["latin"] });
+const bangers = Bangers({ variable: "--font-bangers", weight: "400", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
@@ -37,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} ${noto.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${jetbrains.variable} ${noto.variable} ${bangers.variable} h-full antialiased`}>
       <body>
         <script
           type="application/ld+json"
